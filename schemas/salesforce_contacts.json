@@ -1,0 +1,51 @@
+{
+  "name": "Salesforce CRM",
+  "description": "Core Salesforce Contact and Account schema for CRM integration.",
+  "tables": [
+    {
+      "name": "accounts",
+      "description": "Company/organization accounts",
+      "columns": [
+        {"name": "account_id", "type": "STRING", "description": "Salesforce Account ID"},
+        {"name": "account_name", "type": "STRING", "description": "Company name"},
+        {"name": "industry", "type": "STRING", "description": "Industry vertical"},
+        {"name": "annual_revenue", "type": "DECIMAL(18,2)", "description": "Annual revenue"},
+        {"name": "employee_count", "type": "INT", "description": "Number of employees"},
+        {"name": "billing_country", "type": "STRING", "description": "Billing country"},
+        {"name": "billing_city", "type": "STRING", "description": "Billing city"},
+        {"name": "account_owner", "type": "STRING", "description": "Account owner name"},
+        {"name": "created_date", "type": "DATE", "description": "Account creation date"},
+        {"name": "last_activity_date", "type": "DATE", "description": "Last activity date"}
+      ]
+    },
+    {
+      "name": "contacts",
+      "description": "Individual contacts linked to accounts",
+      "columns": [
+        {"name": "contact_id", "type": "STRING", "description": "Salesforce Contact ID"},
+        {"name": "account_id", "type": "STRING", "description": "Parent Account ID"},
+        {"name": "first_name", "type": "STRING", "description": "First name"},
+        {"name": "last_name", "type": "STRING", "description": "Last name"},
+        {"name": "email", "type": "STRING", "description": "Email address"},
+        {"name": "phone", "type": "STRING", "description": "Phone number"},
+        {"name": "title", "type": "STRING", "description": "Job title"},
+        {"name": "department", "type": "STRING", "description": "Department"},
+        {"name": "created_date", "type": "DATE", "description": "Contact creation date"}
+      ]
+    },
+    {
+      "name": "opportunities",
+      "description": "Sales opportunities/deals",
+      "columns": [
+        {"name": "opportunity_id", "type": "STRING", "description": "Opportunity ID"},
+        {"name": "account_id", "type": "STRING", "description": "Parent Account ID"},
+        {"name": "opportunity_name", "type": "STRING", "description": "Deal name"},
+        {"name": "stage", "type": "STRING", "description": "Sales stage"},
+        {"name": "amount", "type": "DECIMAL(18,2)", "description": "Deal amount"},
+        {"name": "close_date", "type": "DATE", "description": "Expected close date"},
+        {"name": "probability", "type": "DECIMAL(5,2)", "description": "Win probability %"},
+        {"name": "owner_name", "type": "STRING", "description": "Opportunity owner"}
+      ]
+    }
+  ]
+}

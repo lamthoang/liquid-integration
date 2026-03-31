@@ -1,0 +1,92 @@
+{
+  "name": "Internal Finance Reporting App",
+  "description": "Target schema for an internal finance reporting application with P&L, vendor risk, budget variance, and cash flow views.",
+  "tables": [
+    {
+      "name": "monthly_pnl",
+      "description": "Monthly profit & loss statement aggregated by fiscal period",
+      "columns": [
+        {"name": "fiscal_year", "type": "INT", "description": "Fiscal year"},
+        {"name": "fiscal_quarter", "type": "STRING", "description": "Fiscal quarter (Q1-Q4)"},
+        {"name": "period_month", "type": "DATE", "description": "First day of the reporting month"},
+        {"name": "revenue_gross", "type": "DECIMAL(18,2)", "description": "Total gross revenue"},
+        {"name": "revenue_net", "type": "DECIMAL(18,2)", "description": "Net revenue after returns"},
+        {"name": "cogs", "type": "DECIMAL(18,2)", "description": "Cost of goods sold"},
+        {"name": "gross_profit", "type": "DECIMAL(18,2)", "description": "Gross profit (net revenue - COGS)"},
+        {"name": "opex_total", "type": "DECIMAL(18,2)", "description": "Total operating expenses"},
+        {"name": "opex_payroll", "type": "DECIMAL(18,2)", "description": "Payroll operating expenses"},
+        {"name": "opex_sga", "type": "DECIMAL(18,2)", "description": "SG&A operating expenses"},
+        {"name": "net_income", "type": "DECIMAL(18,2)", "description": "Net income after all expenses"},
+        {"name": "gross_margin_pct", "type": "DECIMAL(5,2)", "description": "Gross margin percentage"},
+        {"name": "currency", "type": "STRING", "description": "Reporting currency"}
+      ]
+    },
+    {
+      "name": "vendor_risk_dashboard",
+      "description": "Consolidated vendor risk view combining performance scores, spend, and contract data",
+      "columns": [
+        {"name": "vendor_id", "type": "STRING", "description": "Unique vendor identifier"},
+        {"name": "vendor_name", "type": "STRING", "description": "Vendor display name"},
+        {"name": "vendor_category", "type": "STRING", "description": "Vendor category (e.g., fabric mill, CMT, logistics)"},
+        {"name": "country", "type": "STRING", "description": "Vendor country"},
+        {"name": "risk_tier", "type": "STRING", "description": "Risk tier classification"},
+        {"name": "overall_score", "type": "DECIMAL(5,2)", "description": "Overall performance score 0-100"},
+        {"name": "on_time_delivery_pct", "type": "DECIMAL(5,2)", "description": "On-time delivery percentage"},
+        {"name": "quality_defect_rate", "type": "DECIMAL(5,4)", "description": "Quality defect rate"},
+        {"name": "total_spend_ytd", "type": "DECIMAL(18,2)", "description": "Year-to-date total spend"},
+        {"name": "open_po_count", "type": "INT", "description": "Number of open purchase orders"},
+        {"name": "overdue_invoice_count", "type": "INT", "description": "Number of overdue invoices"},
+        {"name": "avg_payment_days", "type": "DECIMAL(5,1)", "description": "Average days to payment"},
+        {"name": "contract_expiry_date", "type": "DATE", "description": "Next contract expiry date"},
+        {"name": "last_updated", "type": "TIMESTAMP", "description": "Last data refresh timestamp"}
+      ]
+    },
+    {
+      "name": "budget_variance_report",
+      "description": "Budget versus actual spending by department and category",
+      "columns": [
+        {"name": "department_id", "type": "STRING", "description": "Department identifier"},
+        {"name": "department_name", "type": "STRING", "description": "Department name"},
+        {"name": "cost_center", "type": "STRING", "description": "Cost center code"},
+        {"name": "fiscal_year", "type": "INT", "description": "Fiscal year"},
+        {"name": "fiscal_quarter", "type": "STRING", "description": "Fiscal quarter"},
+        {"name": "budget_category", "type": "STRING", "description": "Budget spend category"},
+        {"name": "budgeted_amount", "type": "DECIMAL(18,2)", "description": "Budgeted amount"},
+        {"name": "actual_amount", "type": "DECIMAL(18,2)", "description": "Actual spent amount"},
+        {"name": "variance_amount", "type": "DECIMAL(18,2)", "description": "Variance (budgeted - actual)"},
+        {"name": "variance_pct", "type": "DECIMAL(5,2)", "description": "Variance as percentage"},
+        {"name": "status", "type": "STRING", "description": "Budget status: Under Budget, On Track, Over Budget"}
+      ]
+    },
+    {
+      "name": "cashflow_forecast",
+      "description": "Weekly cash flow projection with expected inflows and outflows",
+      "columns": [
+        {"name": "week_start", "type": "DATE", "description": "Start of the week"},
+        {"name": "week_end", "type": "DATE", "description": "End of the week"},
+        {"name": "expected_inflows", "type": "DECIMAL(18,2)", "description": "Expected cash inflows"},
+        {"name": "expected_outflows", "type": "DECIMAL(18,2)", "description": "Expected cash outflows"},
+        {"name": "net_cashflow", "type": "DECIMAL(18,2)", "description": "Net cash flow (inflows - outflows)"},
+        {"name": "cumulative_balance", "type": "DECIMAL(18,2)", "description": "Cumulative running balance"},
+        {"name": "pending_receivables", "type": "DECIMAL(18,2)", "description": "Outstanding receivables"},
+        {"name": "pending_payables", "type": "DECIMAL(18,2)", "description": "Outstanding payables"},
+        {"name": "currency", "type": "STRING", "description": "Currency code"}
+      ]
+    },
+    {
+      "name": "employee_expense_summary",
+      "description": "Per-employee expense tracking and approval status",
+      "columns": [
+        {"name": "employee_id", "type": "STRING", "description": "Employee identifier"},
+        {"name": "employee_name", "type": "STRING", "description": "Employee full name"},
+        {"name": "department", "type": "STRING", "description": "Employee department"},
+        {"name": "expense_category", "type": "STRING", "description": "Expense category"},
+        {"name": "period_month", "type": "DATE", "description": "Expense period month"},
+        {"name": "amount", "type": "DECIMAL(18,2)", "description": "Expense amount"},
+        {"name": "currency", "type": "STRING", "description": "Currency code"},
+        {"name": "receipt_count", "type": "INT", "description": "Number of receipts"},
+        {"name": "approval_status", "type": "STRING", "description": "Approval status"}
+      ]
+    }
+  ]
+}

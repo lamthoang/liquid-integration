@@ -1,0 +1,48 @@
+{
+  "name": "SAP S/4HANA Materials",
+  "description": "SAP S/4HANA Material Master and Procurement schema for ERP integration.",
+  "tables": [
+    {
+      "name": "materials",
+      "description": "Material master records",
+      "columns": [
+        {"name": "material_number", "type": "STRING", "description": "SAP Material Number"},
+        {"name": "material_description", "type": "STRING", "description": "Material description"},
+        {"name": "material_type", "type": "STRING", "description": "Material type code"},
+        {"name": "material_group", "type": "STRING", "description": "Material group"},
+        {"name": "base_unit", "type": "STRING", "description": "Base unit of measure"},
+        {"name": "gross_weight", "type": "DECIMAL(13,3)", "description": "Gross weight"},
+        {"name": "net_weight", "type": "DECIMAL(13,3)", "description": "Net weight"},
+        {"name": "weight_unit", "type": "STRING", "description": "Weight unit"},
+        {"name": "created_date", "type": "DATE", "description": "Creation date"},
+        {"name": "plant", "type": "STRING", "description": "Plant code"}
+      ]
+    },
+    {
+      "name": "purchase_orders",
+      "description": "Purchase order headers",
+      "columns": [
+        {"name": "po_number", "type": "STRING", "description": "Purchase order number"},
+        {"name": "vendor_number", "type": "STRING", "description": "SAP Vendor number"},
+        {"name": "company_code", "type": "STRING", "description": "Company code"},
+        {"name": "purchasing_org", "type": "STRING", "description": "Purchasing organization"},
+        {"name": "po_date", "type": "DATE", "description": "PO creation date"},
+        {"name": "total_value", "type": "DECIMAL(18,2)", "description": "Total PO value"},
+        {"name": "currency", "type": "STRING", "description": "Document currency"},
+        {"name": "status", "type": "STRING", "description": "PO status"}
+      ]
+    },
+    {
+      "name": "vendors",
+      "description": "Vendor master records",
+      "columns": [
+        {"name": "vendor_number", "type": "STRING", "description": "SAP Vendor number"},
+        {"name": "vendor_name", "type": "STRING", "description": "Vendor name"},
+        {"name": "country", "type": "STRING", "description": "Country code"},
+        {"name": "city", "type": "STRING", "description": "City"},
+        {"name": "payment_terms", "type": "STRING", "description": "Payment terms"},
+        {"name": "currency", "type": "STRING", "description": "Currency"}
+      ]
+    }
+  ]
+}

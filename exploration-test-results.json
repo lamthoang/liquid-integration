@@ -1,0 +1,25 @@
+{
+  "screenshots": [
+    {
+      "step": "01-template-selected",
+      "path": "/Users/tunglam.hoang/code/liquid-integration/step-01-template-selected.png"
+    },
+    {
+      "step": "02a-after-catalog",
+      "path": "/Users/tunglam.hoang/code/liquid-integration/step-02a-after-catalog.png"
+    },
+    {
+      "step": "02-config-complete",
+      "path": "/Users/tunglam.hoang/code/liquid-integration/step-02-config-complete.png"
+    },
+    {
+      "step": "03-chat-view",
+      "path": "/Users/tunglam.hoang/code/liquid-integration/step-03-chat-view.png"
+    },
+    {
+      "step": "04-ai-response",
+      "path": "/Users/tunglam.hoang/code/liquid-integration/step-04-ai-response.png"
+    }
+  ],
+  "consoleErrors": []
+}
